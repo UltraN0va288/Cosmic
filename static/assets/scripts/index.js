@@ -14,11 +14,16 @@ if (form && input) {
 
 function processUrl(value, path) {
   let url = value.trim()
-  const engine = localStorage.getItem('engine')
-  const searchUrl = engine ? engine : 'https://www.google.com/search?q='
+  if (!url) return
   if (!isUrl(url)) {
-    url = searchUrl + url
-  } else if (!(url.startsWith('https://') || url.startsWith('http://'))) {
+    const engine = localStorage.getItem('engine')
+    const query = encodeURIComponent(url)
+    if (!engine || engine === 'https://horizensearch.com/?q=') {
+      location.href = 'https://horizensearch.com/?q=' + query
+      return
+    }
+    url = engine + query
+  } else if (!/^https?:\/\//i.test(url)) {
     url = 'https://' + url
   }
   sessionStorage.setItem('GoUrl', __uv$config.encodeUrl(url))
@@ -42,7 +47,14 @@ function blank(value) {
 function dy(value) {
   processUrl(value, '/a/q/' + __uv$config.encodeUrl(value))
 }
-function isUrl(val = '') {
-  if (/^http(s?):\/\//.test(val) || (val.includes('.') && val.substr(0, 1) !== ' ')) return true
-  return false
+function isUrl(value) {
+  if (/\s/.test(value)) return false
+  const hasScheme = /^https?:\/\//i.test(value)
+  const host = value.split(/[/?#]/, 1)[0]
+  if (!hasScheme && !/^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+(?::\d+)?$/u.test(host)) return false
+  try {
+    return Boolean(new URL(hasScheme ? value : 'https://' + value).hostname)
+  } catch {
+    return false
+  }
 }
