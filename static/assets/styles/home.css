@@ -1,0 +1,209 @@
+body.cosmic-home {
+  --home-accent: #00e884;
+  min-height: 100vh;
+  margin: 0;
+  color: #edf3ef;
+  background: linear-gradient(#07120bc4, #100e0aad), url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=80') center / cover fixed, #08120d;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.cosmic-home .home-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 57px;
+  padding: 0 12px;
+  border-bottom: 1px solid #28332d;
+  background: #111713;
+}
+
+.cosmic-home .home-toolbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cosmic-home .home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.cosmic-home .home-brand i,
+.cosmic-home .home-shortcuts i,
+.cosmic-home .home-search > i {
+  color: var(--home-accent);
+}
+
+.cosmic-home .home-tool {
+  font-size: .875rem;
+}
+
+.cosmic-home .home-panel {
+  width: min(100% - 32px, 680px);
+  margin: clamp(48px, 7vh, 82px) auto 48px;
+  text-align: center;
+}
+
+.cosmic-home .home-panel h1 {
+  margin: 0;
+  color: var(--home-accent);
+  font-size: clamp(3.25rem, 10vw, 5.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+
+.cosmic-home .home-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 18px;
+  border: 1px solid var(--home-accent);
+  border-radius: 999px;
+  background: #121612ed;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.cosmic-home .home-search:focus-within {
+  border-color: var(--home-accent);
+}
+
+.cosmic-home .home-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #edf3ef;
+  font: inherit;
+  text-align: start;
+}
+
+.cosmic-home .home-search input::placeholder {
+  color: #a4b3a9;
+}
+
+.cosmic-home .home-search button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--home-accent);
+  color: #092018;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cosmic-home .home-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cosmic-home .home-shortcuts a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 8px;
+  border: 1px solid #283a30;
+  border-radius: 12px;
+  background: #d9ffe012;
+  color: #dce8df;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.cosmic-home .home-shortcuts a:hover {
+  border-color: var(--home-accent);
+  background: #1c3528;
+}
+
+.cosmic-home a:focus-visible,
+.cosmic-home button:focus-visible {
+  outline: 2px solid #edf3ef;
+  outline-offset: 3px;
+}
+
+.cosmic-home .home-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .cosmic-home .home-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cosmic-home .home-tabbar {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  padding: 4px 10px 0;
+  border-bottom: 1px solid #343836;
+  background: #131615;
+}
+.cosmic-home .home-tabbar a {
+  padding: 8px 14px;
+  border: 1px solid #343836;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  color: #dce8df;
+  font-size: .85rem;
+}
+.cosmic-home .home-tabbar a[aria-current] {
+  border-color: var(--home-accent);
+  color: var(--home-accent);
+}
+.cosmic-home .home-address {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+.cosmic-home .home-address input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 14px;
+  border: 1px solid #393d3b;
+  border-radius: 999px;
+  background: #1b1e1c;
+  color: #edf3ef;
+  font: inherit;
+  text-align: start;
+}
+.cosmic-home .home-address input:focus {
+  outline: 1px solid var(--home-accent);
+}
+.cosmic-home .home-address button {
+  width: 40px;
+  flex: 0 0 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--home-accent);
+  color: #07150d;
+  cursor: pointer;
+}
+.cosmic-home .home-edition,
+.cosmic-home .home-quick-label {
+  color: #d1e0d7;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .32em;
+}
+.cosmic-home .home-edition {
+  margin: 8px 0 26px;
+}
+.cosmic-home .home-quick-label {
+  margin: 26px 0 12px;
+}

@@ -1,0 +1,99 @@
+.horizon-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #bdcbc3;
+  font: 600 .8rem Inter, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.horizon-status time {
+  color: #00e884;
+  font-variant-numeric: tabular-nums;
+}
+body.horizon-section {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at top, #132d20, #0b100e 58%);
+  color: #edf3ef;
+}
+.horizon-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px clamp(12px, 3vw, 32px);
+  border-bottom: 1px solid #35463c;
+  background: #141816;
+}
+.horizon-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.horizon-bar a {
+  padding: 8px 12px;
+  border: 1px solid #303b35;
+  border-radius: 8px;
+  color: #d7e4dc;
+  font-size: .875rem;
+}
+.horizon-bar a:hover,
+.horizon-bar a[aria-current] {
+  border-color: #00e884;
+  color: #00e884;
+}
+.horizon-heading {
+  width: min(92%, 1140px);
+  margin: 30px auto 18px;
+  color: #00e884;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -.04em;
+}
+.horizon-section .main,
+.horizon-section .input-container {
+  position: static;
+  transform: none;
+  width: min(92%, 1140px);
+  margin: 0 auto 20px;
+}
+.horizon-section .settings-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.horizon-section .settings-card {
+  width: auto;
+  min-width: 0;
+}
+.horizon-section .input-container > input {
+  flex: 1 1 240px;
+  min-width: 0;
+  width: auto;
+  text-align: start;
+}
+.horizon-section .container-apps,
+.horizon-section .pinned-apps {
+  width: min(92%, 1140px);
+  margin-inline: auto;
+  gap: 16px;
+}
+.horizon-section .settings-card,
+.horizon-section .column {
+  border: 1px solid #2c4436;
+  border-radius: 12px;
+  background: #18251d;
+}
+.horizon-section .settings-card h3 {
+  color: #42efa8;
+}
+.horizon-section .column:hover,
+.horizon-section .settings-card:hover {
+  border-color: #42efa8;
+}
+@media (max-width: 760px) {
+  .cosmic-home .home-toolbar { flex-wrap: wrap; padding-block: 8px; }
+  .cosmic-home .horizon-status { width: 100%; justify-content: flex-end; }
+}

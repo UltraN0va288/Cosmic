@@ -10,11 +10,24 @@
     <title id="tab-title">Home</title>
     <link rel="stylesheet" href="/assets/styles/main.css?v=8" />
     <link rel="stylesheet" href="/assets/styles/settings.css?v=5" />
-    <link rel="stylesheet" href="/assets/styles/themes/default.css?v=5" />
+    <link rel="stylesheet" href="/assets/styles/themes/default.css?v=6" />
     <script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/styles/horizon.css" />
+    <script defer src="/assets/scripts/horizon.js"></script>
   </head>
-  <body>
-    <div class="fixed-nav-bar"></div>
+  <body class="horizon-section">
+    <header class="horizon-bar">
+      <nav aria-label="Cosmic navigation">
+        <a href="/">Horizon</a>
+        <a href="/g">Games</a>
+        <a href="/ap">Apps</a>
+        <a href="/s" aria-current="page">Settings</a>
+        <a href="/t">Tabs</a>
+        <a href="/emu">Emulator</a>
+      </nav>
+      <div class="horizon-status" data-horizon-status></div>
+    </header>
+    <h1 class="horizon-heading">Settings</h1>
     <div class="main">
       <div class="settings-container">
         <div class="settings-card">
@@ -103,7 +116,8 @@
           <h3>Search Engine</h3>
           <p>Change the search engine when searching.</p>
           <select title="engine" id="engine" onchange="EngineChange(this)">
-            <option value="Google">Google (Default)</option>
+            <option value="HorizenSearch">HorizenSearch (Default)</option>
+            <option value="Google">Google</option>
             <option value="Bing">Bing</option>
             <option value="DuckDuckGo">DuckDuckGo</option>
             <option value="Qwant">Qwant</option>
