@@ -13,10 +13,23 @@
   <link rel="stylesheet" href="/assets/styles/themes/default.css?v=6" />
   <script src="/assets/scripts/index.js?v=16"></script>
   <script src="/assets/scripts/g.js?v=70"></script>
-</head>
+<link rel="stylesheet" href="/assets/styles/horizon.css" />
+    <script defer src="/assets/scripts/horizon.js"></script>
+  </head>
 
-<body>
-  <div class="fixed-nav-bar"></div>
+<body class="horizon-section">
+  <header class="horizon-bar">
+      <nav aria-label="Cosmic navigation">
+        <a href="/">Horizon</a>
+        <a href="/g" aria-current="page">Games</a>
+        <a href="/ap">Apps</a>
+        <a href="/s">Settings</a>
+        <a href="/t">Tabs</a>
+        <a href="/emu">Emulator</a>
+      </nav>
+      <div class="horizon-status" data-horizon-status></div>
+    </header>
+    <h1 class="horizon-heading">Games</h1>
   <div class="input-container">
     <input type="text" id="searchbarbottom" onkeyup="search_bar()" placeholder="Search" />
     <select id="category" name="category" onchange="show_category()">
