@@ -3,14 +3,12 @@ window.addEventListener('load', () => {
     scope: '/a/',
   })
 })
-const form = document.getElementById('fs')
-const input = document.getElementById('is')
-if (form && input) {
-  form.addEventListener('submit', async (event) => {
+document.querySelectorAll('#fs, [data-address-form]').forEach((form) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault()
-    processUrl(input.value, '/p')
+    processUrl(form.querySelector('input').value, '/p')
   })
-}
+})
 
 function processUrl(value, path) {
   let url = value.trim()
@@ -19,7 +17,7 @@ function processUrl(value, path) {
     const engine = localStorage.getItem('engine')
     const query = encodeURIComponent(url)
     if (!engine || engine === 'https://horizensearch.com/?q=') {
-      location.href = 'https://horizensearch.com/?q=' + query
+      location.href = '/p?q=' + query
       return
     }
     url = engine + query

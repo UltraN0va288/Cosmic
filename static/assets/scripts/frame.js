@@ -8,7 +8,18 @@ if (navigator.userAgent.includes('Chrome')) {
 
 // Iframe
 window.onload = function () {
+  const query = new URLSearchParams(window.location.search).get('q')
+  if (query?.trim()) {
+    const destination = new URL('https://horizensearch.com/')
+    destination.searchParams.set('q', query.trim())
+    document.getElementById('is').value = query.trim()
+    iframe.title = 'HorizenSearch results'
+    iframe.src = destination.href
+    return
+  }
+
   let GoUrl = sessionStorage.getItem('GoUrl')
+  if (!GoUrl) return
   let dyValue = localStorage.getItem('dy')
 
   if (!GoUrl.startsWith('/e/')) {
@@ -38,7 +49,7 @@ function decodeXor(input) {
 }
 
 function iframeLoad() {
-  if (document.readyState === 'complete') {
+  if (document.readyState === 'complete' && iframe.contentDocument) {
     const website = iframe.contentWindow?.location.href.replace(window.location.origin, '')
 
     if (website.includes('/a/')) {
@@ -124,7 +135,7 @@ homeButton.addEventListener('click', function () {
 })
 // Back
 function goBack() {
-  if (iframe) {
+  if (iframe?.contentDocument) {
     iframe.contentWindow.history.back()
   } else {
     console.error('No iframe found')

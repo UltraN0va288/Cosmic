@@ -8,24 +8,35 @@
     <link rel="shortcut icon" id="tab-favicon" href="favicon.png" />
     <title id="tab-title">Cosmic</title>
     <link rel="stylesheet" href="/assets/styles/main.css?v=8" />
-    <link rel="stylesheet" href="/assets/styles/themes/default.css?v=5" />
-    <link rel="stylesheet" href="/assets/styles/home.css" />
+    <link rel="stylesheet" href="/assets/styles/themes/default.css?v=6" />
+    <link rel="stylesheet" href="/assets/styles/home.css?v=2" />
   </head>
   <body class="cosmic-home">
-    <header class="home-toolbar">
-      <a class="home-brand" href="/" aria-current="page">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cosmic
-      </a>
-      <a class="home-tool" href="/emu">Emulator</a>
+    <header class="home-chrome">
+      <nav class="home-tabbar" aria-label="Browser tabs">
+        <a href="/" aria-current="page">Horizon</a>
+        <a href="/t">+ Window</a>
+      </nav>
+      <div class="home-toolbar">
+        <a class="home-tool" href="/" aria-label="Home"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+        <form class="home-address" action="/p" role="search" data-address-form>
+          <label class="home-visually-hidden" for="address">Search Horizon or enter a URL</label>
+          <input id="address" name="q" placeholder="Search Horizon, type a URL…" required />
+          <button type="submit" aria-label="Go"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </form>
+        <a class="home-tool" href="/emu">Emulator</a>
+      </div>
     </header>
     <main class="home-panel">
-      <h1>Cosmic</h1>
-      <form id="fs" class="home-search" role="search" action="https://horizensearch.com/" method="get">
+      <h1>HORIZON</h1>
+      <p class="home-edition">Pro Edition</p>
+      <form id="fs" class="home-search" role="search" action="/p" method="get">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <label class="home-visually-hidden" for="is">Search or enter a website</label>
         <input id="is" name="q" placeholder="Search or enter a website" type="text" autocomplete="off" required />
         <button type="submit">Search</button>
       </form>
+      <p class="home-quick-label">Quick links</p>
       <nav class="home-shortcuts" aria-label="Cosmic shortcuts">
         <a href="/g"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Games</a>
         <a href="/ap"><i class="fa-solid fa-store" aria-hidden="true"></i> Apps</a>
@@ -33,7 +44,7 @@
         <a href="/t"><i class="fa-solid fa-window-restore" aria-hidden="true"></i> Tabs</a>
       </nav>
     </main>
-    <script src="/assets/scripts/index.js?v=15"></script>
+    <script src="/assets/scripts/index.js?v=16"></script>
     <script src="./m/bundle.js?v=5"></script>
     <script src="./m/config.js?v=5"></script>
     <script src="https://kit.fontawesome.com/1237c86ba0.js" crossorigin="anonymous"></script>
